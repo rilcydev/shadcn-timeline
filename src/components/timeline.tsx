@@ -51,24 +51,20 @@ const TimelineTitle = React.forwardRef<
 ));
 TimelineTitle.displayName = 'TimelineTitle';
 
-const TimelineTime = ({
-  className,
-  variant = 'default',
-  ...props
-}: React.ComponentProps<typeof Badge>) => {
-  return (
-    <Badge
-      className={cn(
-        'left-0 mb-3 inline-flex h-6 w-36 translate-y-0.5 items-center justify-center text-xs font-semibold uppercase sm:absolute sm:mb-0',
-        className
-      )}
-      variant={variant}
-      {...props}
-    >
-      {props.children}
-    </Badge>
-  );
-};
+const TimelineTime = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentProps<typeof Badge>
+>(({ className, variant, ...props }, ref) => (
+  <Badge
+    ref={ref}
+    className={cn(
+      'left-0 mb-3 inline-flex h-6 w-36 translate-y-0.5 items-center justify-center text-xs font-semibold uppercase sm:absolute sm:mb-0',
+      className
+    )}
+    variant={variant}
+    {...props}
+  />
+));
 TimelineTime.displayName = 'TimelineTime';
 
 const TimelineDescription = React.forwardRef<
