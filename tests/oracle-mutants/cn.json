@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cn-without-merge",
+    "source": "src/lib/utils.ts",
+    "find": "return twMerge(clsx(inputs))",
+    "replace": "return clsx(inputs)",
+    "intent": "join the class lists without resolving conflicts, so a caller's override never wins",
+    "author": "oracles-session"
+  },
+  {
+    "id": "cn-without-classvalue",
+    "source": "src/lib/utils.ts",
+    "find": "return twMerge(clsx(inputs))",
+    "replace": "return twMerge(...inputs)",
+    "intent": "pass the raw arguments to the merger, so a false, null or blank argument is no longer dropped",
+    "author": "oracles-session"
+  },
+  {
+    "id": "cn-first-wins",
+    "source": "src/lib/utils.ts",
+    "find": "return twMerge(clsx(inputs))",
+    "replace": "return twMerge(clsx([...inputs].reverse()))",
+    "intent": "resolve conflicts backwards, so the component default beats the caller's className",
+    "author": "oracles-session"
+  },
+  {
+    "id": "cn-repeats-first-token",
+    "source": "src/lib/utils.ts",
+    "find": "return twMerge(clsx(inputs))",
+    "replace": "return twMerge(clsx(inputs), clsx(inputs).split(\" \")[0])",
+    "intent": "emit the first class twice, leaving a stale duplicate in the list",
+    "author": "oracles-session"
+  }
+]
